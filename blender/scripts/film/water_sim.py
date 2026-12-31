@@ -1,12 +1,17 @@
 """Water that the dragon moves. (1) ripples: exact dispersive waves in Fourier space, pushed by the head coming up (dipole flow of a moving ball), by the body cutting the surface and by falling water.
 (2) drops: thrown up where the body breaks the surface, draining from the wet skin, flung off by the shake. Rates follow the ideas of Ihmsen et al. 2012 (spray from speed and trapped air).
+
+    python blender/scripts/film/water_sim.py      works out the water for the whole film (about 4 minutes, 3 GB in build/water)
 """
 
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import paths
 from world import *
 import dragon_move
 import scipy.fft as sf
-import os
 import time
 from dragon_move import EYE, U, Rr, SCL, BURST
 from poses import Poser, sstep

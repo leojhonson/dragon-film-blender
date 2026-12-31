@@ -6,7 +6,7 @@
     python 07_render.py save 440               writes blender/dragon_film.blend, frozen at picture 440
 
 Pictures land in build/frames. Finished ones are skipped, so you can stop and start again at any time.
-Pictures 293 and later need the water. If it is missing it is worked out first (about ten minutes, 3 GB on disk).
+Pictures 293 and later need the water. If it is missing it is worked out first (about 4 minutes, 3 GB on disk).
 render/render.py is the same thing with friendlier options.
 """
 

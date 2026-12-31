@@ -14,7 +14,7 @@ There is one idea behind everything here, and it is worth knowing before you sta
 | ffmpeg | any recent one | Turns 624 pictures into a film |
 | A graphics card | NVIDIA RTX 4090 for the final film | Only the final drawing needs one. All the building was done on an ordinary 4-core processor |
 
-You can run each script with plain Python (`python blender/scripts/01_build_dragon.py film`). If you prefer the normal Blender program, `blender -b -P blender/scripts/05_lighting.py -- 960 64` works too, as long as you install the maths packages into Blender's own Python first.
+You can run each script with plain Python (`python blender/scripts/01_build_dragon.py film`). That is how we did it. The scripts are also written so the normal Blender program can run them (`blender -b -P blender/scripts/05_lighting.py -- 960 64`), but then you must first install the maths packages into Blender's own Python, and we have not tested that way.
 
 ## The clock
 
@@ -63,11 +63,15 @@ Scripts: `02_props.py`, with `film/house.py`, `film/world.py`, `film/land.py` an
 
 ![The stone house, plain white](media/white/house_front.jpg)
 
+![The back of the house](media/white/house_back.jpg)
+
 **The house is laid like a mason would do it.** Each wall is a grid of 5 centimetre squares, with holes for the door and windows. The script walks along the grid and drops stones of random length and height into the empty squares until the wall is full, with bigger stones at the corners. Then every stone becomes its own solid block: a flat patch pushed out like a pillow and roughened with noise, so no two are alike. There are 806 of them.
 
 ![A close look at the wall](media/white/house_stones.jpg)
 
 The roof has 538 slates in rows. Each row lies on top of the one below and every slate is turned a tiny bit wrong, because a perfect roof looks fake. The door and the four shutter leaves hang on hinge bones, and in the film the wind moves one of them slightly.
+
+![The first second of the film in plain white: house, grass, path and sea](media/white/scene_0001.jpg)
 
 **The grass has a skeleton too.** One blade is a thin strip with four joints. A wind made of slow gusts and quick flutter runs across the hill, and each blade bends at its joints, later at the tip than at the root. There are about 500,000 of them. They stand close together near the path and thin out in the distance, where you could not see them anyway.
 
@@ -170,6 +174,8 @@ There is no drone and no crane. The camera is a pair of eyes 1.66 metres above t
 | 19 to 21 | It shakes itself dry |
 | 21 to 26 | It comes down to him, turns its head, blinks |
 
+![Second 24.7, plain white: face to face](media/white/scene_0594.jpg)
+
 The moment the dragon breaks the water, the eyes flinch for a third of a second. After that they follow its head, always a tenth of a second late. Nobody notices that delay, but without it the shot feels like a machine made it.
 
 **What went wrong.** When the dragon shot upwards, its head left the top of the picture, because our eyes were too slow. We let them follow faster in those two seconds.
@@ -190,7 +196,7 @@ Two things happen at once. The **surface** bulges before the head breaks through
 - Drops were falling off the top of the back, which looked like the dragon was leaking. Now a drop can only let go where the skin faces down.
 - The cheek and jaw plates cut slightly through the skin in the close-up. We sank their roots under it. The first try lifted them the wrong way, because on that part of the head the computer had inside and outside swapped.
 
-*Working out all the water takes about ten minutes and 3 GB of disk space.*
+*Working out all the water takes about 4 minutes on a 4-core processor and 3 GB of disk space.*
 
 ## Step 8. Drawing the film
 
@@ -210,6 +216,10 @@ Before spending money on 624 pictures we drew three and looked at them for a lon
 Two cards drew at the same time, one from the first picture forwards and one from the last picture backwards, until they met at picture 432. That is safe because nothing in this film depends on the picture before it. To be sure, we drew picture 594 on both cards and compared them: every pixel was the same.
 
 Then we checked the whole row. 624 pictures, no two alike, none missing, all in order. After that ffmpeg joined them.
+
+![Finished picture: out of the sea](media/stills/02_out_of_the_sea.jpg)
+
+![Finished picture: the eye](media/stills/05_the_eye.jpg)
 
 **One small flaw we know about.** If you stop the film near second 17, the motion blur on the fast legs shows faint steps. You cannot see it while the film plays.
 

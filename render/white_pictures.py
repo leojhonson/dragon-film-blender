@@ -247,9 +247,14 @@ def scene():
 
     film.build(0.6, 1600.0)
     for f in (1, 346, 440, 594):
+        if os.path.exists(f"{OUT}scene_{f:04d}.jpg"):
+            continue  # delete a picture to draw it again
         if f < water_sim.F0 or water_sim.load(f):
             film.pose(f)
-            solid(1920, 1080)
+            film.W.m.o.hide_render = True  # balls of haze: only Cycles can draw them as haze
+            d = solid(1920, 1080).display.shading
+            d.show_shadows = False  # thousands of drops confuse the quick shadows of the solid view
+            d.cavity_type = "WORLD" if f < 400 else "SCREEN"
             shot(f"scene_{f:04d}")
 
 

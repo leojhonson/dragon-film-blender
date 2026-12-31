@@ -37,6 +37,8 @@ Blender finds your graphics card by itself. With no card it uses the processor, 
 
 ## If your computer is not strong
 
+We measured it: on a 4-core processor with no graphics card at all, the first picture took 76 seconds with the `low` preset. At that speed the whole film would need about 13 hours, so let it run overnight. Pictures with a lot of water can take longer than the first one.
+
 - **Start with one picture:** `python render/render.py --frames 1 --preset low`. Multiply its time by 624 before you decide to draw everything.
 - **Draw fewer pictures.** `--frames 330-420 --preset low` is the dragon coming out of the sea, less than four seconds of film.
 - **Not enough memory?** Use `--preset preview`. It has less grass and a simpler sea, and those two take the most memory.

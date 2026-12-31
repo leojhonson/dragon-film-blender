@@ -8,6 +8,10 @@ It is one unbroken shot, seen through a man's eyes. He walks along a green cliff
 
 Everything you see is built from numbers: the dragon, its 199 bones, the water running off its skin, the stone house, the waves, and about half a million blades of grass that each bend in the wind. This repo gives you all of it, so you can draw the same film, change it, or take the dragon and make your own.
 
+![The same dragon three times: plain white model, skeleton, finished film](media/from_white_to_film.jpg)
+
+*The same dragon three times: the plain white model, its skeleton, and the finished film.*
+
 **Watch the full film:** TODO: add the link here
 
 ## The real numbers
