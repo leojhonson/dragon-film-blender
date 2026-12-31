@@ -1,0 +1,7 @@
+build/
+__pycache__/
+*.pyc
+*.nbi
+*.nbc
+*.blend1
+sound/*.wav
